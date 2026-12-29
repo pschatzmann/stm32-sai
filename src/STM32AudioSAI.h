@@ -225,6 +225,16 @@ class STM32AudioSAI : public Stream {
     STM32AudioLogger::instance().setLevel(level);
   }
 
+  /// Set the size (bytes) of each half of the circular DMA TX buffer -
+  /// must be called before begin(). Default (512 bytes) is only ~2.7ms of
+  /// audio at 48kHz/stereo/16-bit: any write() call slower than that (e.g.
+  /// from network/AT-command jitter feeding a radio stream) leaves the
+  /// single-scalar half-free flag ambiguous and risks DMA looping back into
+  /// a half while write() is still copying into it, corrupting playback.
+  /// Size generously for how much write()-call latency you actually need to
+  /// tolerate (e.g. 8192 bytes ~= 42ms at 48kHz/stereo/16-bit).
+  void setTxBufferSize(size_t bytes) { txBuffer.resize(bytes); }
+
  protected:
   Mode mode = Duplex;
   Protocol protocol = I2S;

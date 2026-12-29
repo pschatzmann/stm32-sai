@@ -454,6 +454,21 @@ class STM32SAIDriver {
   // Initialize DMA for TX (write)
   bool initDMATx(STM32AudioSAI* audio) {
     STM32AudioLogger::instance().debug("initDMATx: Entered");
+    // Reset circular-TX state on every (re-)init, not just the first one.
+    // write() below only issues the one-time HAL_SAI_Transmit_DMA call that
+    // actually starts the circular transfer when txCircStarted is false;
+    // without this reset, a runtime restart (STM32AudioSAI::end()+begin(),
+    // e.g. from I2SStream::setAudioInfo() reacting to a decoder reporting a
+    // different sample rate mid-stream) leaves txCircStarted stuck true from
+    // the *previous* run even though the DMA/SAI peripheral was just
+    // re-initialized from scratch and has no transfer running - every
+    // subsequent write() then waits on saiTxFreeHalf forever (nothing will
+    // ever set it, since no transfer was ever restarted) and silently times
+    // out on every call. Confirmed via the F723-Discovery mp3-radio example:
+    // audio played fine until the MP3 decoder's real sample rate differed
+    // from the initial guess and triggered a restart, then went silent with
+    // StreamCopy reporting "N -> 0 -> 0 bytes" forever after.
+    txCircStarted = false;
     if (!config.dma_tx_instance) {
       STM32AudioLogger::instance().error("DMA TX instance not configured");
       return false;
