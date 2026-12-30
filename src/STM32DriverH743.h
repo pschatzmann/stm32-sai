@@ -54,14 +54,12 @@ const STM32SAIDriverConfig SAI_CONFIG = {
     [](uint32_t sample_rate) { __HAL_RCC_SAI1_CLK_ENABLE(); },   // enableSAIClocks
     []() { __HAL_RCC_SAI1_CLK_DISABLE(); },  // disableSAIClocks
     []() {
-      // enableDMAClocks
+      // enableDMAClocks (DMAMUX1 needs no separate clock enable on H7)
       __HAL_RCC_DMA2_CLK_ENABLE();
-      __HAL_RCC_DMAMUX1_CLK_ENABLE();
     },
     []() {
       // disableDMAClocks
       __HAL_RCC_DMA2_CLK_DISABLE();
-      __HAL_RCC_DMAMUX1_CLK_DISABLE();
     }};
 
 #endif

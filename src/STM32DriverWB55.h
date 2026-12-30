@@ -11,31 +11,31 @@
 // database. The earlier defaults in this header had the correct AF but not
 // the correct signal-to-pin role mapping.
 const PinConfig WB55_SAI_DEFAULT_PINS[5] = {
-  {digitalPinToPinName(PA8), 13},   // SCK
-  {digitalPinToPinName(PA9), 13},   // FS
-  {digitalPinToPinName(PA10), 13},  // SD (TX/out, Block A)
-  {digitalPinToPinName(PA5), 13},   // SD_RX (RX/in, Block B)
-  {digitalPinToPinName(PA3), 13}    // MCLK
+  {PA_8, 13},   // SCK
+  {PA_9, 13},   // FS
+  {PA_10, 13},  // SD (TX/out, Block A)
+  {PA_5, 13},   // SD_RX (RX/in, Block B)
+  {PA_3, 13}    // MCLK
 };
 
 static const SAIPinCandidate WB55_SAI_ALLOWED_PINS[] = {
-    {PinId::SCK, {digitalPinToPinName(PA8), 13}},
-    {PinId::SCK, {digitalPinToPinName(PB10), 13}},
-    {PinId::SCK, {digitalPinToPinName(PB13), 13}},
-    {PinId::FS, {digitalPinToPinName(PA9), 13}},
-    {PinId::FS, {digitalPinToPinName(PB9), 13}},
-    {PinId::FS, {digitalPinToPinName(PB12), 13}},
-    {PinId::SD, {digitalPinToPinName(PA10), 13}},
-    {PinId::SD, {digitalPinToPinName(PB15), 13}},
-    {PinId::SD, {digitalPinToPinName(PC3), 13}},
-    {PinId::SD, {digitalPinToPinName(PD6), 13}},
-    {PinId::SD_RX, {digitalPinToPinName(PA5), 13}},
-    {PinId::SD_RX, {digitalPinToPinName(PA13), 13}},
-    {PinId::SD_RX, {digitalPinToPinName(PB5), 13}},
-    {PinId::MCLK, {digitalPinToPinName(PA3), 13}},
-    {PinId::MCLK, {digitalPinToPinName(PB8), 13}},
-    {PinId::MCLK, {digitalPinToPinName(PB14), 13}},
-    {PinId::MCLK, {digitalPinToPinName(PE2), 13}},
+    {PinId::SCK, {PA_8, 13}},
+    {PinId::SCK, {PB_10, 13}},
+    {PinId::SCK, {PB_13, 13}},
+    {PinId::FS, {PA_9, 13}},
+    {PinId::FS, {PB_9, 13}},
+    {PinId::FS, {PB_12, 13}},
+    {PinId::SD, {PA_10, 13}},
+    {PinId::SD, {PB_15, 13}},
+    {PinId::SD, {PC_3, 13}},
+    {PinId::SD, {PD_6, 13}},
+    {PinId::SD_RX, {PA_5, 13}},
+    {PinId::SD_RX, {PA_13, 13}},
+    {PinId::SD_RX, {PB_5, 13}},
+    {PinId::MCLK, {PA_3, 13}},
+    {PinId::MCLK, {PB_8, 13}},
+    {PinId::MCLK, {PB_14, 13}},
+    {PinId::MCLK, {PE_2, 13}},
 };
 
 // Board-specific driver config for STM32WB55 - TX on SAI1 Block A, RX on
